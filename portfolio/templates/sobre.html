@@ -14,26 +14,19 @@
                 <div class="lg:col-span-7 space-y-8">
                     <div class="reveal">
                         <h2 class="text-3xl lg:text-[2.75rem] font-display font-bold text-heading leading-tight">
-                            Faço a ponte entre
-                            <span class="relative">
-                                criatividade
-                                <span class="absolute bottom-0 left-0 w-full h-3 bg-accent/10 -z-10 rounded"></span>
-                            </span>
-                            e
-                            <span class="relative">
-                                tecnologia<span class="text-accent">.</span>
-                                <span class="absolute bottom-0 left-0 w-full h-3 bg-purple/10 -z-10 rounded"></span>
-                            </span>
+                            Design com rigor,
+                            <span class="relative">do conceito<span class="absolute bottom-0 left-0 w-full h-3 bg-accent/10 -z-10 rounded"></span></span>
+                            à impressão<span class="text-accent">.</span>
                         </h2>
                     </div>
 
                     <div class="reveal space-y-4 text-subtle leading-relaxed">
                         <p>
-                         Designer gráfico com 6+ anos de experiência em criação de logotipos, branding, design publicitário e produção digital em softwares da Adobe, incluindo Photoshop, Illustrator, InDesign e After Effects.
+                         Designer gráfico com mais de 6 anos de experiência na criação de logotipos, identidades visuais, design publicitário e produção digital, com domínio das ferramentas Adobe — Photoshop, Illustrator, InDesign, After Effects e Premiere Pro.
 
 
 
-Atuo também como Frontend Web Developer com foco em interfaces modernas e responsivas, utilizando HTML, CSS, Bootstrap e Tailwind
+O meu trabalho vive na gráfica e na publicidade: preparo artes finais prontas a imprimir, com atenção ao detalhe, às cores e aos acabamentos, para que cada peça saia da gráfica exactamente como foi pensada.
                         <p>
                             
                         </p>
@@ -42,15 +35,7 @@ Atuo também como Frontend Web Developer com foco em interfaces modernas e respo
                     <!-- Skills chips -->
                     <div class="reveal">
                         <p class="text-[11px] font-mono font-semibold text-muted uppercase tracking-widest mb-4">Ferramentas</p>
-                        <div class="flex flex-wrap gap-2 stagger">
-                            <span class="pill px-3.5 py-2 bg-surface border border-border rounded-xl text-xs font-medium text-subtle"><a title="Figma" href="#sobre"><img width="50" alt="Figma icon" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Figma-dynamic-color.png"></a></span>
-                            <span class="pill px-3.5 py-2 bg-surface border border-border rounded-xl text-xs font-medium text-subtle"><a title="Adobe Photoshop " href="#sobre"><img width="50" alt="Adobe Photoshop" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/512px-Adobe_Photoshop_CC_icon.svg.png?_=20200616073617"></a></span>
-                            <span class="pill px-3.5 py-2 bg-surface border border-border rounded-xl text-xs font-medium text-subtle"><a title="Adobe Illustrator" href="#sobre"><img width="50" alt="Adobe Illustrator" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/512px-Adobe_Illustrator_CC_icon.svg.png?_=20251029195730"></a></span>
-                            <span class="pill px-3.5 py-2 bg-purple-soft border border-purple/10 rounded-xl text-xs font-medium text-purple"><a title="Adobe Indesign" href="#sobre"><img width="50" alt="Adobe Indesign" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Adobe_Indesign_CC_2026_icon.svg/128px-Adobe_Indesign_CC_2026_icon.svg.png?_=20251030132404"></a></span>
-                            <span class="pill px-3.5 py-2 bg-purple-soft border border-purple/10 rounded-xl text-xs font-medium text-purple"><a title="Adobe After Effects" href="#sobre"><img width="50" alt="After Effects" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/960px-Adobe_After_Effects_CC_icon.svg.png?_=20210519030120"></a></span>
-                            <span class="pill px-3.5 py-2 bg-surface border border-border rounded-xl text-xs font-medium text-subtle"><a title="Adobe Premier Pro" href="#sobre"><img width="50" alt="Adobe Premiere Pro" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Adobe_Premiere_Pro_CC_2026_icon.svg/128px-Adobe_Premiere_Pro_CC_2026_icon.svg.png?_=20251030131341"></a></span>
- 
-                        </div>
+                        {% include "ferramentas.html" %}
                     </div>
                 </div>
 
@@ -58,23 +43,24 @@ Atuo também como Frontend Web Developer com foco em interfaces modernas e respo
                 <div class="lg:col-span-5 space-y-5">
                     <div class="reveal-scale">
                         <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-surface relative">
-                             <img src="" alt="Afonso Penga" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700 ease-in-out transform hover:scale-105">
+                             <img src="{% url 'foto_afonso' %}" alt="Retrato profissional de Afonso Penga" width="960" height="640" class="w-full h-full object-cover transition duration-700 ease-in-out transform hover:scale-[1.03]" style="object-position: 62% center;">
                             
                             <!-- Gradient overlay at bottom -->
-                            <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-surface/80 to-transparent"></div>
+                            <div class="absolute bottom-0 inset-x-0 px-5 pb-4 pt-14 bg-gradient-to-t from-black/55 to-transparent">
+                                <p class="text-white font-display font-semibold text-sm">Afonso Penga</p>
+                                <p class="text-white/80 text-xs">Designer gráfico · Maputo, Moçambique</p>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Info card -->
-                    <div class="reveal bg-elevated rounded-2xl p-5 border border-border">
-                        <div class="flex items-start gap-3">
-                            <span class="text-2xl">💬</span>
-                            <div>
-                                <p class="text-sm text-subtle leading-relaxed italic">
-                                    " ."
-                                </p>
-                                <p class="text-[11px] text-muted mt-2"> </p>
-                            </div>
+                    <div class="reveal bg-heading rounded-2xl p-6 text-white">
+                        <p class="font-display text-lg leading-snug mb-2">“Design bonito não chega. Tem de funcionar, vender e representar bem a tua marca.”</p>
+                        <p class="text-xs text-white/60">— A minha forma de trabalhar, em cada projecto.</p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 pt-4 border-t border-white/10 text-xs text-white/70">
+                            <span><strong class="text-white">6+ anos</strong> de experiência</span>
+                            <span><strong class="text-white">48+</strong> projectos</span>
+                            <span><strong class="text-white">32</strong> clientes</span>
                         </div>
                     </div>
                 </div>

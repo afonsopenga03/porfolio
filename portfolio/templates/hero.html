@@ -1,3 +1,4 @@
+{% load static %}
 
 
 
@@ -13,26 +14,24 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal"></span>
                         </span>
-                        <span class="text-xs font-medium text-subtle tracking-wide">Disponível para novos projetos</span>
+                        <span class="text-xs font-medium text-subtle tracking-wide">Disponível para vagas e novos projectos</span>
                     </div>
                 </div>
 
                 <!-- Heading -->
                 <div class="reveal">
-                    <h1 class="text-[clamp(2.5rem,6vw,5rem)] font-display font-bold text-heading leading-[1.05] tracking-tight mb-8">
-                        Design que
+                    <h1 class="text-[clamp(2.5rem,6vw,4.6rem)] font-display font-bold text-heading leading-[1.08] tracking-tight mb-8">
+                        Design gráfico que se imprime, se vê
                         <span class="relative inline-block">
-                            funciona
-                            <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 12" fill="none"><path d="M2 8.5C50 2 150 2 198 8.5" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" opacity="0.5"/></svg>
+                            e se lembra<span class="text-accent">.</span>
+                            <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 12" fill="none" aria-hidden="true"><path d="M2 8.5C50 2 150 2 198 8.5" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" opacity="0.55"/></svg>
                         </span>
-                        <br>e código que
-                        <span class="text-accent">da vida.</span>
                     </h1>
                 </div>
 
                 <div class="reveal">
                     <p class="text-lg lg:text-xl text-subtle max-w-xl leading-relaxed mb-10 font-light">
-                        Designer gráfico e front-end dev.
+                        Sou Afonso Penga, designer gráfico em Maputo, Moçambique. Crio logotipos, identidades visuais e materiais para gráfica e publicidade — peças prontas a imprimir e a apresentar a tua marca com profissionalismo.
                     </p>
                 </div>
 
@@ -56,49 +55,44 @@
                 <div class="reveal flex flex-wrap gap-8 lg:gap-14">
                     <div>
                         <div class="text-3xl lg:text-4xl font-display font-bold text-heading">48<span class="text-accent">+</span></div>
-                        <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Projetos</p>
+                        <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Projectos</p>
                     </div>
                     <div>
-                        <div class="text-3xl lg:text-4xl font-display font-bold text-heading">5<span class="text-accent">anos</span></div>
+                        <div class="text-3xl lg:text-4xl font-display font-bold text-heading">6<span class="text-accent">+ anos</span></div>
                         <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Experiência</p>
                     </div>
                     <div>
                         <div class="text-3xl lg:text-4xl font-display font-bold text-heading">32</div>
-                        <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Clientes felizes</p>
+                        <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Clientes</p>
                     </div>
                 </div>
             </div>
 
             <!-- Floating cards - desktop only -->
-            <div class="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 w-[340px] space-y-4">
-                <div class="reveal-scale bg-elevated rounded-3xl p-5 border border-border shadow-sm hover:shadow-md transition-shadow">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded-2xl bg-accent-soft flex items-center justify-center">
-                            <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/></svg>
-                        </div>
+            <div class="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 w-[330px] space-y-3">
+                <div class="reveal-scale bg-elevated rounded-3xl overflow-hidden border border-border shadow-sm">
+                    <img src="{% url 'foto_afonso' %}" alt="Retrato profissional de Afonso Penga, designer gráfico" width="960" height="640" class="w-full aspect-[16/10] object-cover" style="object-position: 62% center;">
+                    <div class="px-5 py-4 flex items-baseline justify-between gap-3">
                         <div>
-                            <p class="text-sm font-semibold text-heading">Design Systems</p>
-                            <p class="text-[11px] text-muted">Consistência visual</p>
+                            <p class="text-sm font-display font-semibold text-heading">Afonso Penga</p>
+                            <p class="text-[11px] text-muted">Designer gráfico · Maputo</p>
                         </div>
+                        <span class="text-[10px] font-mono font-semibold text-accent uppercase tracking-widest">6+ anos</span>
                     </div>
-                    <div class="flex gap-1.5">
-                        <span class="h-1.5 rounded-full bg-accent flex-[3]"></span>
-                        <span class="h-1.5 rounded-full bg-purple flex-[2]"></span>
-                        <span class="h-1.5 rounded-full bg-teal flex-[1]"></span>
-                    </div>
+                </div>
                 </div>
 
                 <div class="reveal-scale bg-elevated rounded-3xl p-5 border border-border shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex items-center justify-between mb-3">
-                        <p class="text-sm font-semibold text-heading">Stack</p>
-                        <span class="text-[10px] text-muted bg-surface px-2 py-0.5 rounded-full font-medium">2026</span>
+                        <p class="text-sm font-semibold text-heading">Ferramentas</p>
+                        <span class="text-[10px] text-muted bg-surface px-2 py-0.5 rounded-full font-medium">Adobe · Figma</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                         <span class="pill px-3.5 py-2 bg-surface border border-border rounded-xl text-xs font-medium text-subtle"><a title="™/®Adobe Inc., Public domain, via Wikimedia Commons" href="#sobre"><img width="50" alt="Adobe Illustrator." src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/512px-Adobe_Illustrator_CC_icon.svg.png?_=20251029195730"></a></span>
-                        <span class="pill px-3 py-1.5 bg-surface rounded-lg text-[11px] font-medium text-subtle"><a title="Adobe Inc., Public domain, via Wikimedia Commons" href="#sobre"><img width="50" alt="Adobe Photoshop" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/512px-Adobe_Photoshop_CC_icon.svg.png?_=20200616073617"></a></span>
-                         <span class="pill px-3.5 py-2 bg-accent-soft border border-accent/10 rounded-xl text-xs font-medium text-accent"><a title="Adobe Inc., Public domain, via Wikimedia Commons" href="#sobre"><img width="50" alt="Adobe After Effects" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Adobe_After_Effects_CC_icon.svg/960px-Adobe_After_Effects_CC_icon.svg.png?_=20210519030120"></a></span>
-                         <span class="pill px-3.5 py-2 bg-purple-soft border border-purple/10 rounded-xl text-xs font-medium text-purple"><a title="Adobe Inc., Public domain, via Wikimedia Commons" href="#sobre"><img width="50" alt="Adobe Indesign" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Adobe_Indesign_CC_2026_icon.svg/128px-Adobe_Indesign_CC_2026_icon.svg.png?_=20251030132404"></a></span>
-               
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#001E36;--tool-fg:#31A8FF" aria-hidden="true">Ps</span>Photoshop</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#330000;--tool-fg:#FF9A00" aria-hidden="true">Ai</span>Illustrator</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#49021F;--tool-fg:#FF3366" aria-hidden="true">Id</span>InDesign</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#00005B;--tool-fg:#9999FF" aria-hidden="true">Ae</span>After Effects</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#00005B;--tool-fg:#EA77FF" aria-hidden="true">Pr</span>Premiere Pro</span>
                     </div>
                 </div>
             </div>

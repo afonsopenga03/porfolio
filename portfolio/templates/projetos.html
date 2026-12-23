@@ -2,20 +2,24 @@
 {% load static %}
 
 {% block content %}
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 <section id="trabalhos" class="py-24 lg:py-36" x-data="{ activeCategory: 'all' }">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
         
         <div class="reveal flex items-center gap-3 mb-6">
-            <span class="text-[11px] font-mono font-semibold text-accent tracking-widest uppercase">02 — Trabalhos</span>
+            <a href="{% url 'home' %}" class="text-[11px] font-mono font-semibold text-accent tracking-widest uppercase hover:opacity-70 transition-opacity">← Página inicial</a>
             <div class="h-[1px] w-16 bg-border"></div>
+            <span class="text-[11px] font-mono text-muted tracking-widest uppercase">Portfólio</span>
         </div>
 
         <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <h2 class="text-3xl lg:text-[2.75rem] font-display font-bold text-heading leading-tight">
-                Projetos selecionados<span class="text-accent">.</span>
-            </h2>
+            <div>
+                <h1 class="text-3xl lg:text-[2.75rem] font-display font-bold text-heading leading-tight">
+                    Trabalhos de design gráfico<span class="text-accent">.</span>
+                </h1>
+                <p class="text-subtle mt-3 max-w-xl">Identidade visual, materiais para gráfica, publicidade e editorial. Abre cada projecto para ver as peças em detalhe.</p>
+            </div>
+            <p class="text-sm text-muted font-medium whitespace-nowrap">{{ projects|length }} projecto{{ projects|length|pluralize }}</p>
         </div>
 
         <div class="reveal flex flex-wrap gap-2 mb-10">
@@ -29,7 +33,7 @@
             <button @click="activeCategory = '{{ category.slug }}'" 
                     :class="activeCategory === '{{ category.slug }}' ? 'bg-heading text-white' : 'bg-surface text-subtle border-border'"
                     class="px-4 py-2 rounded-xl text-xs font-semibold border hover:bg-heading hover:text-white transition-all duration-300">
-                {{ category.name }}
+                {{ category.display_name }}
             </button>
             {% endfor %}
         </div>
@@ -45,11 +49,11 @@
                 
                 <a href="{% url 'project_detail' project.slug %}" class="group block card-hover bg-elevated rounded-3xl overflow-hidden border border-border h-full flex flex-col">
                     
-                    <div class="relative w-full aspect-video (16/9) overflow-hidden bg-[#0A0A0A]">
+                    <div class="relative w-full aspect-video overflow-hidden bg-surface">
                         {% with project.images.first as main_image %}
                             {% if main_image %}
                                 <img src="{{ main_image.image.url }}" 
-                                     alt="{{ project.title }}" 
+                                     alt="Peça principal do projecto {{ project.title }}{% if project.display_subtitle %} — {{ project.display_subtitle }}{% endif %}" loading="lazy" decoding="async" 
                                      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             {% else %}
                                 <div class="absolute inset-0 w-full h-full flex items-center justify-center bg-surface">
@@ -67,28 +71,28 @@
 
                     <div class="p-6 flex-grow flex flex-col">
                         <div class="flex items-center gap-2 mb-2.5">
-                            <span class="text-[10px] font-mono font-semibold text-accent uppercase tracking-wider">{{ project.category.name }}</span>
-                            <span class="text-[10px] text-muted">— {{ project.created_at|date:"Y" }}</span>
+                            <span class="text-[10px] font-mono font-semibold text-accent uppercase tracking-wider">{{ project.category.display_name }}</span>
+                            {% if project.display_subtitle %}<span class="text-[10px] text-muted">— {{ project.display_subtitle }}</span>{% endif %}
                         </div>
                         <h3 class="text-lg font-display font-semibold text-heading mb-1.5 group-hover:text-accent transition-colors">
                             {{ project.title }}
                         </h3>
                         <p class="text-sm text-subtle leading-relaxed line-clamp-2 mt-auto">
-                            {{ project.description|truncatechars:100 }}
+                            {{ project.display_description|truncatechars:110 }}
                         </p>
                     </div>
                 </a>
             </div>
             {% empty %}
             <div class="col-span-full py-20 text-center text-subtle italic bg-surface rounded-3xl border border-dashed border-border">
-                Nenhum projeto cadastrado.
+                Nenhum projecto registado de momento.
             </div>
             {% endfor %}
 
             <div x-cloak 
                  x-show="activeCategory !== 'all' && $el.parentElement.querySelectorAll('.project-item:not([style*=\'display: none\'])').length === 0"
                  class="col-span-full py-20 text-center text-subtle bg-surface rounded-3xl border border-dashed border-border">
-                Nenhum projeto encontrado nesta categoria.
+                Nenhum projecto encontrado nesta categoria.
             </div>
 
         </div>

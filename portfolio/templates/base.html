@@ -1,55 +1,23 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="pt-br" class="scroll-smooth">
+<html lang="pt" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afonso Penga — Designer & Dev</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Afonso Penga — Designer Gráfico</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bg: '#FAFAF8',
-                        surface: '#F2F1EE',
-                        elevated: '#FFFFFF',
-                        border: '#E8E7E4',
-                        muted: '#A3A09A',
-                        subtle: '#6E6B65',
-                        body: '#3D3A36',
-                        heading: '#1A1917',
-                        accent: '#FF6B35',
-                        'accent-hover': '#E85A28',
-                        'accent-soft': '#FFF0EA',
-                        purple: '#8B5CF6',
-                        'purple-soft': '#F3EFFE',
-                        teal: '#0D9488',
-                        'teal-soft': '#ECFDF5',
-                    },
-                    fontFamily: {
-                        display: ['Space Grotesk', 'sans-serif'],
-                        body: ['DM Sans', 'sans-serif'],
-                        mono: ['Sora', 'sans-serif'],
-                    },
-                    borderRadius: {
-                        '4xl': '2rem',
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Sora:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'portfolio/site.css' %}">
+   <script defer src="{% static 'portfolio/alpine.min.js' %}"></script>
+    <script>document.documentElement.classList.add('js');</script>
     <style>
         * { scroll-behavior: smooth; }
         body { font-family: 'DM Sans', sans-serif; background: #FAFAF8; color: #3D3A36; }
 
         ::selection { background: #FF6B35; color: white; }
 
-        /* Modern grain texture overlay */
+        /* Textura de papel muito subtil */
         body::before {
             content: '';
             position: fixed;
@@ -61,10 +29,10 @@
         }
 
         /* Animations */
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .reveal-scale { opacity: 0; transform: scale(0.96); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .reveal-scale.visible { opacity: 1; transform: scale(1); }
+        .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .js .reveal.visible { opacity: 1; transform: translateY(0); }
+        .js .reveal-scale { opacity: 0; transform: scale(0.96); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .js .reveal-scale.visible { opacity: 1; transform: scale(1); }
 
         /* Magnetic hover for cards */
         .card-hover { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
@@ -91,13 +59,8 @@
         .marquee-inner { animation: scroll-x 25s linear infinite; }
         .marquee-inner:hover { animation-play-state: paused; }
 
-        /* Gradient mesh */
-        .mesh-gradient {
-            background:
-                radial-gradient(ellipse at 20% 50%, rgba(255,107,53,0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.05) 0%, transparent 50%),
-                radial-gradient(ellipse at 60% 80%, rgba(13,148,136,0.04) 0%, transparent 50%);
-        }
+        /* Fundo editorial limpo, sem gradientes decorativos */
+        .mesh-gradient { background: #FAFAF8; }
 
         /* Mobile menu */
         .mobile-menu { clip-path: circle(0% at calc(100% - 36px) 36px); transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -138,13 +101,42 @@
             .bento-half { grid-column: span 6; }
             .bento-full { grid-column: span 12; }
         }
+
+        /* ===== Refinamento visual (layout humanizado) ===== */
+        body { line-height: 1.65; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3 { text-wrap: balance; }
+        p { text-wrap: pretty; }
+        section { scroll-margin-top: 88px; }
+        .card-hover { border-color: #EAE8E3; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -18px rgba(60,40,20,.18); border-color: #E3DED4; }
+        a, button { -webkit-tap-highlight-color: transparent; }
+        a:active, button:active { transform: scale(.985); }
+        .nav-item { border-radius: 10px; }
+        .nav-item:hover { background: rgba(26,25,23,.045); }
+        /* Badges locais das ferramentas (Adobe/Figma) */
+        .tool-card { display:flex; align-items:center; gap:.65rem; padding:.6rem .75rem; background:#fff; border:1px solid #E8E7E4; border-radius:14px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .tool-card:hover { transform:translateY(-2px); box-shadow:0 10px 22px -12px rgba(60,40,20,.25); border-color:#DDD8CE; }
+        .tool-badge { flex:none; width:2.3rem; height:2.3rem; border-radius:.62rem; display:inline-flex; align-items:center; justify-content:center; background:var(--tool-bg,#1A1917); color:var(--tool-fg,#fff); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:.98rem; letter-spacing:-.02em; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 0 4px 10px -4px rgba(0,0,0,.35); }
+        .tool-badge--light { background:#fff; border:1px solid #E8E7E4; box-shadow:0 4px 10px -6px rgba(0,0,0,.25); }
+        .tool-name { font-size:.82rem; font-weight:600; color:#3D3A36; line-height:1.15; }
+        .tool-mini { display:inline-flex; align-items:center; gap:.45rem; padding:.35rem .6rem .35rem .35rem; background:#fff; border:1px solid #E8E7E4; border-radius:999px; font-size:.72rem; font-weight:600; color:#3D3A36; }
+        .tool-mini .tool-badge { width:1.55rem; height:1.55rem; border-radius:.45rem; font-size:.68rem; }
+        /* Marquee com desvanecimento nas bordas */
+        .marquee-wrap { -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+            .js .reveal, .js .reveal-scale { opacity:1; transform:none; }
+        }
+
+        .form-control, .form-select { width:100%; padding:.6rem .8rem; border:1px solid #E8E7E4; border-radius:12px; background:#fff; color:#1A1917; font-size:.9rem; }
+        .form-control:focus, .form-select:focus { outline:2px solid #FF6B35; outline-offset:1px; border-color:#FF6B35; }
     </style>
 </head>
 <body class="bg-bg text-body overflow-x-hidden antialiased">
     
       <!-- Scroll Progress -->
     <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-transparent">
-        <div id="scroll-progress" class="h-full bg-gradient-to-r from-accent via-purple to-teal" style="transform: scaleX(0)"></div>
+        <div id="scroll-progress" class="h-full bg-accent" style="transform: scaleX(0)"></div>
     </div>
 
     {% include 'navbar.html' %}
@@ -160,7 +152,7 @@
  
     {% comment %}
       <script src="{% static 'js/router.js' %}"></script>  
-      <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+      <script defer src="{% static 'portfolio/alpine.min.js' %}"></script>
     {% endcomment %}
 
 
@@ -193,7 +185,7 @@
     const mobMenu = document.getElementById('mobile-menu');
     const burger = document.getElementById('burger');
     let mOpen = false;
-    menuBtn.addEventListener('click', () => {
+    menuBtn?.addEventListener('click', () => {
         mOpen = !mOpen;
         mobMenu.classList.toggle('open');
         burger.children[0].style.transform = mOpen ? 'rotate(45deg) translate(2px, 4px)' : '';
@@ -231,14 +223,16 @@
 
     // BTT
     const btt = document.getElementById('btt');
-    window.addEventListener('scroll', () => {
-        btt.classList.toggle('opacity-0', scrollY < 500);
-        btt.classList.toggle('pointer-events-none', scrollY < 500);
-    });
-    btt.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    if (btt) {
+        window.addEventListener('scroll', () => {
+            btt.classList.toggle('opacity-0', scrollY < 500);
+            btt.classList.toggle('pointer-events-none', scrollY < 500);
+        });
+        btt.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    }
 
     // Form
-    document.getElementById('contact-form').addEventListener('submit', e => {
+    document.getElementById('contact-form')?.addEventListener('submit', e => {
         e.preventDefault();
         const form = e.target, success = document.getElementById('form-success');
         form.style.opacity = '0'; form.style.transform = 'translateY(-8px)';
@@ -258,6 +252,6 @@
         });
     });
     </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="{% static 'portfolio/alpine.min.js' %}"></script>
 </body>
 </html>

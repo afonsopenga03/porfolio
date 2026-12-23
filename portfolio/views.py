@@ -6,6 +6,10 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.core.mail import send_mail
 from django.conf import settings
 from django.utils.text import slugify
+from django.http import HttpResponse
+import base64
+
+from .assets_data import CV_AFONSO_PDF_B64, FOTO_AFONSO_JPG_B64
 
 from .models import Category, Project, ProjectImage
 from .forms import ProjectForm, ProjectImageFormSet
@@ -34,8 +38,6 @@ def sobre(request):
     return render(request, "sobre.html")
 
 
-def skills(request):
-    return render(request, "skills.html")
 
 
 def contato(request):
@@ -47,10 +49,10 @@ def contato(request):
         if nome and email and mensagem:
             try:
                 send_mail(
-                    f'Mensagem de {nome} - Contato do Site',
+                    f'Mensagem de {nome} - Contacto do site',
                     f'Nome: {nome}\nE-mail: {email}\n\nMensagem:\n{mensagem}',
                     settings.DEFAULT_FROM_EMAIL,
-                    [settings.CONTACT_EMAIL],
+                    [getattr(settings, 'CONTACT_EMAIL', 'afonsopenga@outlook.com')],
                     fail_silently=False,
                 )
                 messages.success(request, 'Mensagem enviada com sucesso!')
@@ -60,7 +62,7 @@ def contato(request):
             messages.error(request, 'Todos os campos são obrigatórios.')
         return redirect('contato')
 
-    return render(request, 'contato.html')
+    return redirect('/#contato')
 
 
 def projetos(request):
@@ -123,3 +125,22 @@ def delete_project(request, project_id):
         project.delete()
         messages.warning(request, "Projeto removido permanentemente.")
     return redirect('dashboard')
+
+
+def foto_afonso(request):
+    """Serve a foto do Afonso (guardada em base64 em assets_data.py)."""
+    response = HttpResponse(
+        base64.b64decode(FOTO_AFONSO_JPG_B64), content_type="image/jpeg"
+    )
+    response["Cache-Control"] = "public, max-age=86400"
+    return response
+
+
+def cv_afonso(request):
+    """Serve o CV em PDF do Afonso (guardado em base64 em assets_data.py)."""
+    response = HttpResponse(
+        base64.b64decode(CV_AFONSO_PDF_B64), content_type="application/pdf"
+    )
+    response["Content-Disposition"] = 'attachment; filename="cv-afonso-penga.pdf"'
+    response["Cache-Control"] = "public, max-age=86400"
+    return response

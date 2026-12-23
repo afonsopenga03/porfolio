@@ -9,6 +9,8 @@ class ProjectImageInline(admin.TabularInline):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("title",)}
+    list_display = ("title", "category", "created_at")
+    list_filter = ("category",)
     inlines = [ProjectImageInline]
     
 admin.site.register(Category)

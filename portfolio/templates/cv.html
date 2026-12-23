@@ -1,113 +1,72 @@
-<section id="curriculo" class="py-16 bg-white font-sans antialiased text-slate-800">
-    <div class="max-w-5xl mx-auto px-6">
-        
-        <div class="mb-10 border-b-2 border-slate-900 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+{% load static %}
+<!-- ========== CURRÍCULO ========== -->
+<section id="curriculo" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-10">
+        <div class="reveal flex items-center gap-3 mb-6">
+            <span class="text-[11px] font-mono font-semibold text-accent tracking-widest uppercase">Currículo</span>
+            <div class="h-[1px] w-16 bg-border"></div>
+        </div>
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-12">
             <div>
-                <h2 class="text-4xl font-black tracking-tight text-slate-900 uppercase">Currículo</h2>
-                <p class="text-slate-500 mt-2 font-medium">Competências & trajetória profissional</p>
+                <h2 class="text-3xl lg:text-[2.75rem] font-display font-bold text-heading leading-tight">Competências<span class="text-accent">.</span></h2>
+                <p class="text-subtle mt-3">Designer gráfico com mais de 6 anos de experiência · Maputo, Moçambique</p>
             </div>
-            <a href="#" class="inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-2.5 rounded text-sm font-bold hover:bg-slate-700 transition shadow-sm uppercase tracking-wider">
+            <a href="{% url 'cv_afonso' %}" download class="inline-flex items-center gap-2 bg-heading text-white px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-accent transition-colors self-start sm:self-auto">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
                 Baixar CV em PDF
             </a>
         </div>
-
-        <div class="mb-12 border border-slate-200 rounded-lg overflow-hidden shadow-sm">
-            <div class="bg-slate-50 px-6 py-3 border-b border-slate-200">
-                <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest text-center sm:text-left">01. Hard Skills (Competências Técnicas)</h3>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead>
-                        <tr class="bg-white border-b border-slate-100 text-slate-400">
-                            <th class="px-6 py-4 font-bold uppercase text-[11px]">Tecnologia</th>
-                            <th class="px-6 py-4 font-bold uppercase text-[11px] text-center">Anos</th>
-                             
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4 font-bold text-slate-900">Adobe Photoshop</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class=" text-blue-700 talic text-slate-500 px-2 py-1 rounded text-xs">7</span>
-                            </td>
-                           
-                        </tr>
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4 font-bold text-slate-900">Adobe Illustrator</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class=" text-blue-700 talic text-slate-500 px-2 py-1 rounded text-xs">6</span>
-                            </td>
-                            
-                        </tr>
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4 font-bold text-slate-900">Adobe After Effects</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class=" text-blue-700 talic text-slate-500 px-2 py-1 rounded text-xs">3</span>
-                            </td>
-                         
-                        </tr>
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4 font-bold text-slate-900">HTML & CSS</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class=" text-blue-700 talic text-slate-500 px-2 py-1 rounded text-xs">4</span>
-                            </td>
-                         
-                        </tr>
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4 font-bold text-slate-900">Tailwind CSS</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class=" text-blue-700 talic text-slate-500 px-2 py-1 rounded text-xs">4</span>
-                            </td>
-                         
-                        </tr>
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4 font-bold text-slate-900">Bootstrap</td>
-                            <td class="px-6 py-4 text-center">
-                                <span class=" text-slate-600 talic text-slate-500 px-2 py-1 rounded text-xs">4</span>
-                            </td>
-                        
-                        </tr>
+        <div class="grid lg:grid-cols-5 gap-4">
+            <div class="reveal lg:col-span-3 bg-elevated border border-border rounded-3xl overflow-hidden">
+                <div class="px-7 py-5 border-b border-border flex items-baseline justify-between">
+                    <h3 class="font-display font-semibold text-heading">Ferramentas de trabalho</h3>
+                    <span class="text-[11px] font-mono text-muted uppercase tracking-widest">Adobe · Figma</span>
+                </div>
+                <table class="w-full text-left text-sm">
+                    <thead><tr class="border-b border-border text-muted">
+                        <th class="px-7 py-3 font-semibold uppercase text-[11px] tracking-wider">Ferramenta</th>
+                        <th class="px-7 py-3 font-semibold uppercase text-[11px] tracking-wider text-right">Experiência</th>
+                    </tr></thead>
+                    <tbody class="divide-y divide-border">
+                        <tr class="hover:bg-surface/70 transition-colors"><td class="px-7 py-3.5"><span class="inline-flex items-center gap-3 font-semibold text-heading"><span class="tool-badge" style="--tool-bg:#001E36;--tool-fg:#31A8FF;width:1.9rem;height:1.9rem;font-size:.8rem" aria-hidden="true">Ps</span>Adobe Photoshop</span></td><td class="px-7 py-3.5 text-right text-subtle">6 anos</td></tr>
+                        <tr class="hover:bg-surface/70 transition-colors"><td class="px-7 py-3.5"><span class="inline-flex items-center gap-3 font-semibold text-heading"><span class="tool-badge" style="--tool-bg:#330000;--tool-fg:#FF9A00;width:1.9rem;height:1.9rem;font-size:.8rem" aria-hidden="true">Ai</span>Adobe Illustrator</span></td><td class="px-7 py-3.5 text-right text-subtle">6 anos</td></tr>
+                        <tr class="hover:bg-surface/70 transition-colors"><td class="px-7 py-3.5"><span class="inline-flex items-center gap-3 font-semibold text-heading"><span class="tool-badge" style="--tool-bg:#49021F;--tool-fg:#FF3366;width:1.9rem;height:1.9rem;font-size:.8rem" aria-hidden="true">Id</span>Adobe InDesign</span></td><td class="px-7 py-3.5 text-right text-subtle">Uso profissional</td></tr>
+                        <tr class="hover:bg-surface/70 transition-colors"><td class="px-7 py-3.5"><span class="inline-flex items-center gap-3 font-semibold text-heading"><span class="tool-badge" style="--tool-bg:#00005B;--tool-fg:#9999FF;width:1.9rem;height:1.9rem;font-size:.8rem" aria-hidden="true">Ae</span>Adobe After Effects</span></td><td class="px-7 py-3.5 text-right text-subtle">3 anos</td></tr>
+                        <tr class="hover:bg-surface/70 transition-colors"><td class="px-7 py-3.5"><span class="inline-flex items-center gap-3 font-semibold text-heading"><span class="tool-badge" style="--tool-bg:#00005B;--tool-fg:#EA77FF;width:1.9rem;height:1.9rem;font-size:.8rem" aria-hidden="true">Pr</span>Adobe Premiere Pro</span></td><td class="px-7 py-3.5 text-right text-subtle">Uso profissional</td></tr>
+                        <tr class="hover:bg-surface/70 transition-colors"><td class="px-7 py-3.5"><span class="inline-flex items-center gap-3 font-semibold text-heading"><span class="tool-badge tool-badge--light" style="width:1.9rem;height:1.9rem" aria-hidden="true"><svg width="11" height="16" viewBox="0 0 15 22" fill="none" aria-hidden="true"><path d="M7.5 0H3.75A3.75 3.75 0 0 0 0 3.75 3.75 3.75 0 0 0 3.75 7.5H7.5V0Z" fill="#F24E1E"/><path d="M7.5 0h3.75a3.75 3.75 0 0 1 0 7.5H7.5V0Z" fill="#FF7262"/><path d="M7.5 7.5H3.75A3.75 3.75 0 0 0 0 11.25 3.75 3.75 0 0 0 3.75 15H7.5V7.5Z" fill="#A259FF"/><circle cx="11.25" cy="11.25" r="3.75" fill="#1ABCFE"/><path d="M7.5 15H3.75A3.75 3.75 0 1 0 7.5 22.5V15Z" fill="#0FA958"/></svg></span>Figma</span></td><td class="px-7 py-3.5 text-right text-subtle">Uso profissional</td></tr>
                     </tbody>
                 </table>
+                <div class="px-7 py-5 border-t border-border">
+                    <p class="text-[11px] font-mono font-semibold text-muted uppercase tracking-widest mb-3">Áreas de trabalho</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-surface border border-border rounded-full text-xs font-medium text-subtle">Logotipos</span>
+                        <span class="px-3 py-1.5 bg-surface border border-border rounded-full text-xs font-medium text-subtle">Branding e identidade visual</span>
+                        <span class="px-3 py-1.5 bg-surface border border-border rounded-full text-xs font-medium text-subtle">Design para gráfica e impressão</span>
+                        <span class="px-3 py-1.5 bg-surface border border-border rounded-full text-xs font-medium text-subtle">Design publicitário</span>
+                        <span class="px-3 py-1.5 bg-surface border border-border rounded-full text-xs font-medium text-subtle">Editorial e livros</span>
+                        <span class="px-3 py-1.5 bg-surface border border-border rounded-full text-xs font-medium text-subtle">Motion e conteúdo digital</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-2 space-y-4">
+                <div class="reveal bg-elevated border border-border rounded-3xl overflow-hidden">
+                    <div class="px-7 py-5 border-b border-border"><h3 class="font-display font-semibold text-heading">Qualidades profissionais</h3></div>
+                    <ul class="divide-y divide-border text-sm">
+                        <li class="px-7 py-3 flex justify-between gap-4"><span class="font-medium text-heading">Comunicação</span><span class="text-subtle text-right">Clara e objectiva</span></li>
+                        <li class="px-7 py-3 flex justify-between gap-4"><span class="font-medium text-heading">Empatia</span><span class="text-subtle text-right">Design centrado no cliente</span></li>
+                        <li class="px-7 py-3 flex justify-between gap-4"><span class="font-medium text-heading">Organização</span><span class="text-subtle text-right">Prazos e processos</span></li>
+                        <li class="px-7 py-3 flex justify-between gap-4"><span class="font-medium text-heading">Colaboração</span><span class="text-subtle text-right">Trabalho em equipa</span></li>
+                        <li class="px-7 py-3 flex justify-between gap-4"><span class="font-medium text-heading">Pensamento crítico</span><span class="text-subtle text-right">Análise e solução</span></li>
+                    </ul>
+                </div>
+                <div class="reveal bg-elevated border border-border rounded-3xl overflow-hidden">
+                    <div class="px-7 py-5 border-b border-border"><h3 class="font-display font-semibold text-heading">Idiomas</h3></div>
+                    <ul class="divide-y divide-border text-sm">
+                        <li class="px-7 py-3.5 flex justify-between"><span class="font-medium text-heading">Português</span><span class="text-subtle">Avançado</span></li>
+                        <li class="px-7 py-3.5 flex justify-between"><span class="font-medium text-heading">Inglês</span><span class="text-subtle">Básico</span></li>
+                    </ul>
+                </div>
             </div>
         </div>
-
-        <div class="grid md:grid-cols-2 gap-8">
-            
-            <div class="border border-slate-200 rounded-lg overflow-hidden">
-                <div class="bg-slate-50 px-6 py-3 border-b border-slate-200">
-                    <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest">02. Soft Skills</h3>
-                </div>
-                <ul class="divide-y divide-slate-100 text-sm">
-                    <li class="px-6 py-3 flex justify-between font-medium"><span>Comunicação</span> <span class="text-slate-400 italic">Clara e objetiva</span></li>
-                    <li class="px-6 py-3 flex justify-between font-medium"><span>Empatia</span> <span class="text-slate-400 italic">Design centrado</span></li>
-                    <li class="px-6 py-3 flex justify-between font-medium"><span>Organização</span> <span class="text-slate-400 italic">Prazos e processos</span></li>
-                    <li class="px-6 py-3 flex justify-between font-medium"><span>Colaboração</span> <span class="text-slate-400 italic">Trabalho em equipe</span></li>
-                    <li class="px-6 py-3 flex justify-between font-medium"><span>Pensamento Crítico</span> <span class="text-slate-400 italic">Análise e solução</span></li>
-                </ul>
-            </div>
-
-            <div class="border border-slate-200 rounded-lg overflow-hidden text-sm">
-                <div class="bg-slate-50 px-6 py-3 border-b border-slate-200">
-                    <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest">03. Idiomas</h3>
-                </div>
-                <table class="w-full text-left divide-y divide-slate-100">
-                    <tbody>
-                        <tr>
-                            <td class="px-6 py-4 font-bold">Português</td>
-                            <td class="px-6 py-4 text-right italic text-slate-500 text-xs text-uppercase">Avançado</td>
-                        </tr>
-                        <tr>
-                            <td class="px-6 py-4 font-bold">Inglês</td>
-                            <td class="px-6 py-4 text-right italic text-slate-500 text-xs text-uppercase">Básico</td>
-                        </tr>
-                         
-                    </tbody>
-                </table>
-            </div>
-            
-        </div>
-
-      
     </div>
 </section>
