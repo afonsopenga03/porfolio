@@ -5,7 +5,7 @@
     .hero-title { font-size: clamp(2.7rem, 5.2vw, 4.6rem); }
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
     .hero-photo-col { width: min(100%, 405px); justify-self: end; display: flex; flex-direction: column; gap: .85rem; }
-    .hero-photo-card { background: #fff; border: 1px solid #E8E7E4; border-radius: 28px; overflow: hidden; box-shadow: 28px 28px 60px -18px rgba(124,58,237,.45), -18px -18px 0 #E9E2FF; border-color:#E6DFF7; }
+    .hero-photo-card { background: #fff; border: 1px solid #E8E7E4; border-radius: 28px; overflow: hidden; box-shadow: -18px -18px 0 #E9E2FF, 0 18px 36px -24px rgba(23,19,33,.28); border-color:#E6DFF7; }
     .hero-photo-card img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 52% center; }
     @media (max-width: 1023px) {
         .hero-title { font-size: clamp(2.7rem, 5.2vw, 4.6rem); }
@@ -14,7 +14,7 @@
     }
     @media (max-width: 640px) {
         .hero-photo-col { width: 100%; }
-        .hero-photo-card { box-shadow: 16px 18px 40px -16px rgba(124,58,237,.45), -10px -10px 0 #E9E2FF; }
+        .hero-photo-card { box-shadow: -10px -10px 0 #E9E2FF, 0 14px 28px -20px rgba(23,19,33,.28); }
     }
 </style>
 
@@ -51,7 +51,7 @@
                 </div>
 
                 <!-- CTAs -->
-                <div class="reveal flex flex-wrap items-center gap-4 mb-16">
+                <div class="reveal flex flex-wrap items-center gap-4 mb-4">
                     <a href="{% url "projetos" %}" class="group inline-flex items-center gap-3 bg-heading text-white pl-7 pr-5 py-3.5 rounded-full font-semibold text-[15px] hover:bg-accent transition-all duration-300 hover:shadow-xl hover:shadow-accent/15">
                         Ver trabalhos
                         <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center group-hover:bg-white/25 transition-colors">
@@ -68,18 +68,6 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
                         Baixar CV em PDF
                    </a>
-                </div>
-
-                <!-- Stats row -->
-                <div class="reveal flex flex-wrap gap-8 lg:gap-14">
-                    <div>
-                        <div class="text-3xl lg:text-4xl font-display font-bold text-heading">48<span class="text-accent">+</span></div>
-                        <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Projectos</p>
-                    </div>
-                    <div>
-                        <div class="text-3xl lg:text-4xl font-display font-bold text-heading">32</div>
-                        <p class="text-xs text-muted mt-1 font-medium uppercase tracking-wider">Clientes</p>
-                    </div>
                 </div>
             </div>
 
