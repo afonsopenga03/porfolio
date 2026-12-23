@@ -1,12 +1,28 @@
 {% load static %}
 
+<style>
+    /* Hero: texto + retrato lado a lado (foto visível em todos os ecrãs) */
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+    .hero-photo-col { width: min(100%, 405px); justify-self: end; display: flex; flex-direction: column; gap: .85rem; }
+    .hero-photo-card { background: #fff; border: 1px solid #E8E7E4; border-radius: 1.75rem; overflow: hidden; box-shadow: 18px 18px 0 #FBE9DE, 0 24px 48px -24px rgba(60,40,20,.28); }
+    .hero-photo-card img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 52% center; }
+    @media (max-width: 1023px) {
+        .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+        .hero-photo-col { justify-self: start; width: min(100%, 440px); }
+    }
+    @media (max-width: 640px) {
+        .hero-photo-col { width: 100%; }
+        .hero-photo-card { box-shadow: 10px 10px 0 #FBE9DE, 0 18px 36px -20px rgba(60,40,20,.28); }
+    }
+</style>
+
 
 
 
    <!-- ========== HERO ========== -->
     <section id="hero" class="relative min-h-screen flex items-center pt-20 pb-12 mesh-gradient">
-        <div class="max-w-7xl mx-auto px-5 lg:px-10 w-full">
-            <div class="max-w-4xl">
+        <div class="max-w-7xl mx-auto px-5 lg:px-10 w-full hero-layout">
+            <div>
                 <!-- Availability badge -->
                 <div class="reveal mb-8">
                     <div class="inline-flex items-center gap-2.5 bg-elevated border border-border px-4 py-2 rounded-full shadow-sm">
@@ -49,6 +65,10 @@
 </svg> Fale comigo! 
                       
      </a>              
+                   <a href="{% url 'cv_afonso' %}" download class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-[15px] bg-accent text-white hover:bg-accent-hover transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+                        Baixar CV em PDF
+                   </a>
                 </div>
 
                 <!-- Stats row -->
@@ -68,10 +88,10 @@
                 </div>
             </div>
 
-            <!-- Floating cards - desktop only -->
-            <div class="hidden xl:block absolute right-10 top-1/2 -translate-y-1/2 w-[330px] space-y-3">
-                <div class="reveal-scale bg-elevated rounded-3xl overflow-hidden border border-border shadow-sm">
-                    <img src="{% url 'foto_afonso' %}" alt="Retrato profissional de Afonso Penga, designer gráfico" width="960" height="640" class="w-full aspect-[16/10] object-cover" style="object-position: 62% center;">
+            <!-- Retrato + ferramentas -->
+            <div class="hero-photo-col">
+                <div class="reveal-scale hero-photo-card">
+                    <img src="{% url 'foto_afonso' %}" alt="Retrato profissional de Afonso Penga, designer gráfico" width="960" height="640">
                     <div class="px-5 py-4 flex items-baseline justify-between gap-3">
                         <div>
                             <p class="text-sm font-display font-semibold text-heading">Afonso Penga</p>
@@ -79,7 +99,6 @@
                         </div>
                         <span class="text-[10px] font-mono font-semibold text-accent uppercase tracking-widest">6+ anos</span>
                     </div>
-                </div>
                 </div>
 
                 <div class="reveal-scale bg-elevated rounded-3xl p-5 border border-border shadow-sm hover:shadow-md transition-shadow">
