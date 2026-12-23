@@ -5,7 +5,7 @@
     .hero-title { font-size: clamp(2.7rem, 5.2vw, 4.6rem); }
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
     .hero-photo-col { width: min(100%, 405px); justify-self: end; display: flex; flex-direction: column; gap: .85rem; }
-    .hero-photo-card { background: #fff; border: 2px solid #0A0A0A; border-radius: 2px; overflow: hidden; box-shadow: 14px 14px 0 #0A0A0A; }
+    .hero-photo-card { background: #fff; border: 2px solid #0A0A0A; border-radius: 2px; overflow: hidden; box-shadow: 14px 14px 0 #D92323; }
     .hero-photo-card img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 52% center; }
     @media (max-width: 1023px) {
         .hero-title { font-size: clamp(2.7rem, 5.2vw, 4.6rem); }
@@ -14,7 +14,7 @@
     }
     @media (max-width: 640px) {
         .hero-photo-col { width: 100%; }
-        .hero-photo-card { box-shadow: 8px 8px 0 #0A0A0A; }
+        .hero-photo-card { box-shadow: 8px 8px 0 #D92323; }
     }
 </style>
 
@@ -22,7 +22,7 @@
 
 
    <!-- ========== HERO ========== -->
-    <section id="hero" class="relative min-h-screen flex items-center pt-20 pb-12 mesh-gradient">
+    <section id="hero" class="relative min-h-screen flex items-center pt-14 pb-12 mesh-gradient">
         <div class="max-w-7xl mx-auto px-5 lg:px-10 w-full hero-layout">
             <div>
                 <!-- Availability badge -->
@@ -89,11 +89,11 @@
                         <span class="text-[10px] text-muted bg-surface px-2 py-0.5 rounded-full font-medium">Adobe · Figma</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
-                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#0A0A0A;--tool-fg:#FFFFFF" aria-hidden="true">Ps</span>Photoshop</span>
-                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#0A0A0A;--tool-fg:#FFFFFF" aria-hidden="true">Ai</span>Illustrator</span>
-                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#0A0A0A;--tool-fg:#FFFFFF" aria-hidden="true">Id</span>InDesign</span>
-                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#0A0A0A;--tool-fg:#FFFFFF" aria-hidden="true">Ae</span>After Effects</span>
-                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#0A0A0A;--tool-fg:#FFFFFF" aria-hidden="true">Pr</span>Premiere Pro</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#001E36;--tool-fg:#31A8FF" aria-hidden="true">Ps</span>Photoshop</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#330000;--tool-fg:#FF9A00" aria-hidden="true">Ai</span>Illustrator</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#49021F;--tool-fg:#FF3366" aria-hidden="true">Id</span>InDesign</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#00005B;--tool-fg:#9999FF" aria-hidden="true">Ae</span>After Effects</span>
+                        <span class="tool-mini"><span class="tool-badge" style="--tool-bg:#00005B;--tool-fg:#EA77FF" aria-hidden="true">Pr</span>Premiere Pro</span>
                     </div>
                 </div>
             </div>
