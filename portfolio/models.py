@@ -11,7 +11,6 @@ CATEGORY_DISPLAY_NAMES = {
     "design": "Design",
     "grafica": "Gráfica",
     "gráfica": "Gráfica",
-    "livros": "Livros",
 }
 
 # Descrições honestas por categoria. Vivem no código (sem colunas novas
@@ -31,11 +30,6 @@ CATEGORY_FALLBACK = {
         "Materiais gráficos preparados para produção e impressão. "
         "A galeria apresenta as artes finais prontas a usar.",
         ["Materiais gráficos", "Artes finais", "Ficheiros prontos para impressão e digital"],
-    ),
-    "livros": (
-        "Projecto editorial: design e paginação de livro, da capa ao miolo. "
-        "A galeria apresenta as páginas e as artes finais.",
-        ["Capa", "Paginação e miolo", "Artes finais para impressão"],
     ),
 }
 

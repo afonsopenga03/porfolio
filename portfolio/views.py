@@ -6,7 +6,8 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.core.mail import send_mail
 from django.conf import settings
 from django.utils.text import slugify
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
+from django.db.models import Q
 import base64
 
 from .assets_data import CV_AFONSO_PDF_B64, FOTO_AFONSO_JPG_B64
@@ -15,14 +16,47 @@ from .models import Category, Project, ProjectImage
 from .forms import ProjectForm, ProjectImageFormSet
 
 
+# Projectos/categorias retirados da montra pública a pedido do Afonso.
+# Os dados ficam na base de dados; apenas deixam de ser listados/linkados.
+_HIDDEN_TERMS = ("livros", "editorial")
+
+
+
+def _visible_projects():
+    return Project.objects.exclude(
+        Q(slug__icontains="livros")
+        | Q(title__icontains="livros")
+        | Q(category__slug__icontains="livros")
+        | Q(category__name__icontains="livros")
+        | Q(category__slug__icontains="editorial")
+        | Q(category__name__icontains="editorial")
+    )
+
+
+def _visible_categories():
+    return Category.objects.exclude(
+        Q(slug__icontains="livros")
+        | Q(name__icontains="livros")
+        | Q(slug__icontains="editorial")
+        | Q(name__icontains="editorial")
+    )
+
+
+def _is_hidden_project(project):
+    haystack = " ".join([
+        project.slug or "", project.title or "",
+        project.category.slug or "", project.category.name or "",
+    ]).lower()
+    return any(term in haystack for term in _HIDDEN_TERMS)
+
+
 def index(request):
     category_slug = request.GET.get('category')
+    projects = _visible_projects()
     if category_slug:
-        projects = Project.objects.filter(category__slug=category_slug)
-    else:
-        projects = Project.objects.all()
+        projects = projects.filter(category__slug=category_slug)
 
-    categories = Category.objects.all()
+    categories = _visible_categories()
     return render(request, 'index.html', {
         'projects': projects,
         'categories': categories
@@ -31,6 +65,8 @@ def index(request):
 
 def project_detail(request, slug):
     project = get_object_or_404(Project, slug=slug)
+    if _is_hidden_project(project):
+        raise Http404("Projecto não encontrado.")
     return render(request, 'project_detail.html', {'project': project})
 
 
@@ -67,8 +103,8 @@ def contato(request):
 
 def projetos(request):
     context = {
-        'projects': Project.objects.all().order_by('-created_at'),
-        'categories': Category.objects.all(),
+        'projects': _visible_projects().order_by('-created_at'),
+        'categories': _visible_categories(),
     }
     return render(request, 'projetos.html', context)
 
