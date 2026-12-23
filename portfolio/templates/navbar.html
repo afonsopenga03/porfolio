@@ -13,28 +13,31 @@
                 </a>
 
                 <div class="hidden md:flex items-center gap-1">
-                    <a href="#curriculo" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
+                    <a href="{% url "home" %}#curriculo" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
                         Competências
                         <span class="nav-dot absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-accent rounded-full"></span>
                     </a>
-                    <a href="#sobre" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
+                    <a href="{% url "home" %}#sobre" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
                         Sobre
                         <span class="nav-dot absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-accent rounded-full"></span>
                     </a>
-                    <a href="#trabalhos" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
+                    <a href="{% url "home" %}#trabalhos" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
                         Trabalhos
                         <span class="nav-dot absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-accent rounded-full"></span>
                     </a>
-                    <a href="#servicos" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
+                    <a href="{% url "home" %}#servicos" class="nav-item relative px-4 py-2 text-[13px] text-subtle hover:text-heading transition-colors font-medium">
                         Serviços
                         <span class="nav-dot absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] bg-accent rounded-full"></span>
                     </a>
-                    <a href="{% url "projetos" %}" class="ml-3 bg-heading text-white px-5 py-2 rounded-xl text-[13px] font-semibold hover:bg-accent transition-colors duration-300 hover:shadow-lg hover:shadow-accent/20">
+                    <a href="{% url 'cv_afonso' %}" download class="ml-3 border-2 border-heading text-heading px-5 py-2 text-[13px] font-semibold hover:bg-heading hover:text-white transition-colors duration-300">
+                        Baixar CV
+                    </a>
+                    <a href="{% url "projetos" %}" class="ml-3 bg-heading text-white px-5 py-2 text-[13px] font-semibold hover:bg-accent transition-colors duration-300">
                         Portfólio
                     </a>
                 </div>
 
-                <button id="menu-btn" class="md:hidden relative w-10 h-10 rounded-xl bg-surface flex items-center justify-center" aria-label="Menu">
+                <button id="menu-btn" class="md:hidden relative w-10 h-10 rounded-xl bg-surface flex items-center justify-center" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
                     <div class="flex flex-col gap-[5px] transition-all duration-300" id="burger">
                         <span class="block w-5 h-[1.5px] bg-heading transition-all duration-300 origin-center"></span>
                         <span class="block w-3.5 h-[1.5px] bg-heading transition-all duration-300 ml-auto"></span>
@@ -46,9 +49,10 @@
 
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[55] bg-bg flex flex-col items-center justify-center gap-6">
-        <a href="{% url "home" %}" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Página Inicial</a>
-        <a href="#sobre" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Sobre</a>
-        <a href="#trabalhos" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Trabalhos</a>
-        <a href="#servicos" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Serviços</a>
+        <a href="{% url "home" %}" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Página inicial</a>
+        <a href="{% url "home" %}#sobre" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Sobre</a>
+        <a href="{% url "home" %}#trabalhos" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Trabalhos</a>
+        <a href="{% url "home" %}#servicos" class="mob-link text-3xl font-display font-semibold text-heading hover:text-accent transition-colors">Serviços</a>
         <a href="{% url "projetos" %}" class="mob-link mt-4 bg-accent text-white px-8 py-3.5 rounded-2xl text-base font-semibold hover:bg-accent-hover transition-colors">Portfólio</a>
+        <a href="{% url 'cv_afonso' %}" download class="mob-link border-2 border-heading text-heading px-8 py-3.5 text-base font-semibold">Baixar CV em PDF</a>
     </div>

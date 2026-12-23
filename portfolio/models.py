@@ -18,23 +18,23 @@ CATEGORY_DISPLAY_NAMES = {
 # na base de dados) para o site funcionar sem correr migrações no deploy.
 CATEGORY_FALLBACK = {
     "branding": (
-        "Projecto de identidade visual: construção da marca e das suas "
-        "aplicações, com a galeria a mostrar as peças finais do trabalho.",
+        "Projecto de identidade visual desenvolvido por Afonso Penga: "
+        "construção da marca e das suas aplicações, apresentadas na galeria.",
         ["Logótipo e identidade visual", "Aplicações da marca", "Peças finais para uso digital e impressão"],
     ),
     "design": (
-        "Projecto de design criado por Afonso Penga. A galeria "
-        "apresenta as peças finais e as principais aplicações do trabalho.",
+        "Projecto de design gráfico desenvolvido por Afonso Penga. "
+        "A galeria apresenta as peças finais e as suas aplicações.",
         ["Conceito visual", "Peças de design", "Aplicações finais"],
     ),
     "grafica": (
-        "Projecto de design gráfico e produção de materiais visuais. "
-        "A galeria apresenta as peças finais prontas a usar.",
+        "Materiais gráficos preparados para produção e impressão. "
+        "A galeria apresenta as artes finais prontas a usar.",
         ["Materiais gráficos", "Artes finais", "Ficheiros prontos para impressão e digital"],
     ),
     "livros": (
         "Projecto editorial: design e paginação de livro, da capa ao miolo. "
-        "A galeria mostra as páginas e peças finais do trabalho.",
+        "A galeria apresenta as páginas e as artes finais.",
         ["Capa", "Paginação e miolo", "Artes finais para impressão"],
     ),
 }
@@ -96,7 +96,7 @@ class Project(models.Model):
         if fallback:
             return fallback[0]
         return (
-            "Projecto criado por Afonso Penga. A galeria apresenta "
+            "Projecto desenvolvido por Afonso Penga. A galeria apresenta "
             "as peças finais do trabalho."
         )
 
