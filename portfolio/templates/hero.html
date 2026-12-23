@@ -4,7 +4,7 @@
     /* Hero: texto + retrato lado a lado (foto visível em todos os ecrãs) */
     .hero-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
     .hero-photo-col { width: min(100%, 405px); justify-self: end; display: flex; flex-direction: column; gap: .85rem; }
-    .hero-photo-card { background: #fff; border: 1px solid #E8E7E4; border-radius: 1.75rem; overflow: hidden; box-shadow: 18px 18px 0 #FBE9DE, 0 24px 48px -24px rgba(60,40,20,.28); }
+    .hero-photo-card { background: #fff; border: 1px solid #E8E7E4; border-radius: 4px; overflow: hidden; box-shadow: 16px 16px 0 #DFD2B4; border-color:#C9B995; }
     .hero-photo-card img { display: block; width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 52% center; }
     @media (max-width: 1023px) {
         .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
@@ -12,7 +12,7 @@
     }
     @media (max-width: 640px) {
         .hero-photo-col { width: 100%; }
-        .hero-photo-card { box-shadow: 10px 10px 0 #FBE9DE, 0 18px 36px -20px rgba(60,40,20,.28); }
+        .hero-photo-card { box-shadow: 10px 10px 0 #DFD2B4; }
     }
 </style>
 
@@ -39,8 +39,8 @@
                     <h1 class="text-[clamp(2.5rem,6vw,4.6rem)] font-display font-bold text-heading leading-[1.08] tracking-tight mb-8">
                         Design gráfico que se imprime, se vê
                         <span class="relative inline-block">
-                            e se lembra<span class="text-accent">.</span>
-                            <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 12" fill="none" aria-hidden="true"><path d="M2 8.5C50 2 150 2 198 8.5" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" opacity="0.55"/></svg>
+                            e se <em>lembra</em><span class="text-accent">.</span>
+                            <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 12" fill="none" aria-hidden="true"><path d="M2 8.5C50 2 150 2 198 8.5" stroke="#6E1423" stroke-width="3" stroke-linecap="round" opacity="0.55"/></svg>
                         </span>
                     </h1>
                 </div>
